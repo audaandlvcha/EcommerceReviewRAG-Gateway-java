@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  redis:
+    host: localhost
+    port: 6379
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+
+# Python RAG 后端地址
+python:
+  rag:
+    base-url: http://localhost:8000
+    connect-timeout: 5000
+    read-timeout: 60000
+
+# 限流配置
+rate-limit:
+  max-requests-per-minute: 30
+  enabled: true
+
+# JWT 配置（secret 需要 Base64 编码，至少 256 bits）
+jwt:
+  secret: c2VsZl9wcm9qZWN0X2dhdGV3YXlfc2VjcmV0X2tleV9mb3JfSE1BQ19TSEEyNTY=
+  expiration-ms: 3600000
+
+# 内置用户定义在 TokenService.java 的 USERS Map 中
